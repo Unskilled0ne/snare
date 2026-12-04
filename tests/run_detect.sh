@@ -17,7 +17,7 @@ docker run --rm -v "$ROOT":/w -w /w "$PY" \
   sh -c "pip install -q scapy >/dev/null 2>&1 && python harness/gen_pcaps.py"
 
 run_suricata() {  # $1 pcap  $2 outdir
-  rm -rf "$ROOT/$2"; mkdir -p "$ROOT/$2"
+  rm -rf "${ROOT:?}/${2:?}"; mkdir -p "$ROOT/$2"
   docker run --rm -v "$ROOT":/w "$SURICATA" \
     suricata -r "/w/$1" -S /w/rules/local.rules -l "/w/$2" >/dev/null 2>&1
 }
