@@ -1,0 +1,5 @@
+pcaps/*.pcap
+out/
+*.eve
+eve.json
+__pycache__/
